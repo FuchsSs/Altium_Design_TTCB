@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=GND Pin=RE2-2
+Added Pin To Net: NetName=GND Pin=RE2-1
+Added Pin To Net: NetName=NetRE2_2 Pin=RE2-2
+Added Pin To Net: NetName=NetRE2_2 Pin=T2-1
+Added Net: Name=NetRE2_2

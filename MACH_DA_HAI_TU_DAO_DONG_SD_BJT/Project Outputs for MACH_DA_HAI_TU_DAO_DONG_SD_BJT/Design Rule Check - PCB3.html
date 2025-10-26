@@ -1,0 +1,609 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD21\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">10/13/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9:04:34 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc" class="file"><acronym title="D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc">D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">87</td></tr>
+</table>
+</td>
+</table><a name="IDZNCWE4IYXNNSC0ZY1RR444IRREOGKKF3JKGMFYJMNQAT1UNJTPTO"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLTTHQ2EL5XDIMMLZDOY0FBPR4IG0ZDGGLQ0QZCQKIEL1FF3WGWI">Clearance Constraint (Gap=10mil) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGH5XDCKMJVOIPFOZ0F1EP3SXLC11INLM4CWBWEMNKBXEYXFSNLG">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOXZ54C2ADLGVEKTQCK0ZZEGAWHPNSW31FFXMKVC5THXV3VPRKEOH">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">14</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMTTDSDQKDBH1OESJD40MUEVUNONZL0JZ2RITIXNR2Y154FS0T4HC">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPI2CDEDMH3DMP3VV4HZQHYLJPNYYMX004PU0SYGZSXRAFEKDEJMF">Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBGDLCUOTDDIRHBKCBCONG4IFQBDAX23V5RG1TYGBVTR3LUJCOIYN">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0F4RDCOQ1QO5DV354UWDTLUJUBMLFEVSDHXCONFDH5LQRSIPA5YM">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSTIADXRG4KGRE3HC2JOZ2S23JHHVESZU1LHW5NBGW51212S2L1GD">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLXWTUAO2KBSSMFJQA5HYI1RDWJL1CH5ISAEQY5CO2FPTUK4TCMZK">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">6</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0LPXPBXIO5ZFCRG0D5TLX4R5MTMNI31OQHTYMLXGZU5SXVQLSI">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">59</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMZVJU1BAFZUDKH0VF5XYGOHO1IMBQCBG0CRIBBPUYA2HDDXTDBXM">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVOZL5GHU5F4OCUTARS3BEMGJYGAIQLTJG4ZICENQ2M15HV4HRPBD">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZGWBBDK0KU44CQ3U0HZUB5D15J50MSKQZ00TSEPSUEAXDLR5LLXO">Room Sheet3 (Bounding Region = (3225mil, 1595mil, 4160mil, 3380mil) (InComponentClass('Sheet3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDY45QHV1PT4WZMTL2SA0535IPOKUZQCD20TGR0EHIEE5W3NENAPKN">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">87</td>
+</tr>
+</table><br><a name="IDLTTHQ2EL5XDIMMLZDOY0FBPR4IG0ZDGGLQ0QZCQKIEL1FF3WGWI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.375mil|Location2.X=3565.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.375mil|Location2.X=3565.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True">Clearance Constraint: (8.661mil &lt; 10mil) Between Pad T1-1(3535mil,2200mil) on Multi-Layer And Pad T1-2(3585mil,2200mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3604.375mil|Location2.X=3615.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3604.375mil|Location2.X=3615.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True">Clearance Constraint: (8.661mil &lt; 10mil) Between Pad T1-2(3585mil,2200mil) on Multi-Layer And Pad T1-3(3635mil,2200mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.375mil|Location2.X=3835.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.375mil|Location2.X=3835.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True">Clearance Constraint: (8.661mil &lt; 10mil) Between Pad T2-1(3855mil,2240mil) on Multi-Layer And Pad T2-2(3805mil,2240mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3774.375mil|Location2.X=3785.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3774.375mil|Location2.X=3785.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True">Clearance Constraint: (8.661mil &lt; 10mil) Between Pad T2-2(3805mil,2240mil) on Multi-Layer And Pad T2-3(3755mil,2240mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDOXZ54C2ADLGVEKTQCK0ZZEGAWHPNSW31FFXMKVC5THXV3VPRKEOH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.472mil|Location2.X=3638.685mil|Location1.Y=2466.472mil|Location2.Y=2694.59mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.472mil|Location2.X=3638.685mil|Location1.Y=2466.472mil|Location2.Y=2694.59mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad RC1-1(3340mil,2661.063mil) on Multi-Layer And Pad C1-1(3615mil,2500mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3591.315mil|Location2.X=3659.669mil|Location1.Y=2175.331mil|Location2.Y=2533.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3591.315mil|Location2.X=3659.669mil|Location1.Y=2175.331mil|Location2.Y=2533.528mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Pad T1-3(3635mil,2200mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.315mil|Location2.X=3838.528mil|Location1.Y=2466.472mil|Location2.Y=2789.59mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.315mil|Location2.X=3838.528mil|Location1.Y=2466.472mil|Location2.Y=2789.59mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_2 Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Pad RB2-1(3805mil,2756.063mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.315mil|Location2.X=3829.669mil|Location1.Y=2215.331mil|Location2.Y=2533.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.315mil|Location2.X=3829.669mil|Location1.Y=2215.331mil|Location2.Y=2533.528mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_2 Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Pad T2-2(3805mil,2240mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3786.315mil|Location2.X=4073.528mil|Location1.Y=2461.472mil|Location2.Y=2676.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3786.315mil|Location2.X=4073.528mil|Location1.Y=2461.472mil|Location2.Y=2676.559mil|Absolute=True">Un-Routed Net Constraint: Net NetC2_1 Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Pad RC2-1(4040mil,2643.032mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.472mil|Location2.X=3883.685mil|Location1.Y=2461.472mil|Location2.Y=2784.59mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.472mil|Location2.X=3883.685mil|Location1.Y=2461.472mil|Location2.Y=2784.59mil|Absolute=True">Un-Routed Net Constraint: Net NetC2_2 Between Pad RB1-1(3560mil,2751.063mil) on Multi-Layer And Pad C2-2(3860mil,2495mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3560.331mil|Location2.X=3883.685mil|Location1.Y=2175.331mil|Location2.Y=2528.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3560.331mil|Location2.X=3883.685mil|Location1.Y=2175.331mil|Location2.Y=2528.528mil|Absolute=True">Un-Routed Net Constraint: Net NetC2_2 Between Pad T1-2(3585mil,2200mil) on Multi-Layer And Pad C2-2(3860mil,2495mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.5mil|Location2.X=3659.669mil|Location1.Y=1903.5mil|Location2.Y=2224.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.5mil|Location2.X=3659.669mil|Location1.Y=1903.5mil|Location2.Y=2224.669mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad D1-1(3585mil,1940mil) on Multi-Layer And Pad T1-3(3635mil,2200mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3730.331mil|Location2.X=3851.5mil|Location1.Y=1901.532mil|Location2.Y=2264.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3730.331mil|Location2.X=3851.5mil|Location1.Y=1901.532mil|Location2.Y=2264.669mil|Absolute=True">Un-Routed Net Constraint: Net NetD2_1 Between Pad T2-3(3755mil,2240mil) on Multi-Layer And Pad D2-1(3815mil,1938.032mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.472mil|Location2.X=3838.528mil|Location1.Y=3221.472mil|Location2.Y=3293.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.472mil|Location2.X=3838.528mil|Location1.Y=3221.472mil|Location2.Y=3293.528mil|Absolute=True">Un-Routed Net Constraint: Net VCC Between Pad RB1-2(3560mil,3255mil) on Multi-Layer And Pad RB2-2(3805mil,3260mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.472mil|Location2.X=3593.528mil|Location1.Y=3131.472mil|Location2.Y=3288.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3306.472mil|Location2.X=3593.528mil|Location1.Y=3131.472mil|Location2.Y=3288.528mil|Absolute=True">Un-Routed Net Constraint: Net VCC Between Pad RC1-2(3340mil,3165mil) on Multi-Layer And Pad RB1-2(3560mil,3255mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3771.472mil|Location2.X=4073.528mil|Location1.Y=3113.441mil|Location2.Y=3293.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3771.472mil|Location2.X=4073.528mil|Location1.Y=3113.441mil|Location2.Y=3293.528mil|Absolute=True">Un-Routed Net Constraint: Net VCC Between Pad RB2-2(3805mil,3260mil) on Multi-Layer And Pad RC2-2(4040mil,3146.968mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3341.581mil|Location2.X=3559.669mil|Location1.Y=2108.441mil|Location2.Y=2224.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3341.581mil|Location2.X=3559.669mil|Location1.Y=2108.441mil|Location2.Y=2224.669mil|Absolute=True">Un-Routed Net Constraint: Net NetRE1_2 Between Pad RE1-2(3375.108mil,2141.968mil) on Multi-Layer And Pad T1-1(3535mil,2200mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3830.331mil|Location2.X=4048.419mil|Location1.Y=2113.441mil|Location2.Y=2264.669mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3830.331mil|Location2.X=4048.419mil|Location1.Y=2113.441mil|Location2.Y=2264.669mil|Absolute=True">Un-Routed Net Constraint: Net NetRE2_1 Between Pad T2-1(3855mil,2240mil) on Multi-Layer And Pad RE2-1(4014.892mil,2146.968mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDLXWTUAO2KBSSMFJQA5HYI1RDWJL1CH5ISAEQY5CO2FPTUK4TCMZK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2504.218mil|Location2.Y=2515.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.375mil|Location2.X=3595.625mil|Location1.Y=2504.218mil|Location2.Y=2515.468mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.63mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Pad C1-2(3565mil,2500mil) on Multi-Layer [Top Solder] Mask Sliver [2.63mil] / [Bottom Solder] Mask Sliver [2.63mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3829.375mil|Location2.X=3840.625mil|Location1.Y=2479.532mil|Location2.Y=2490.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3829.375mil|Location2.X=3840.625mil|Location1.Y=2479.532mil|Location2.Y=2490.782mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (2.63mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Pad C2-2(3860mil,2495mil) on Multi-Layer [Top Solder] Mask Sliver [2.63mil] / [Bottom Solder] Mask Sliver [2.63mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.375mil|Location2.X=3565.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.375mil|Location2.X=3565.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.661mil &lt; 10mil) Between Pad T1-1(3535mil,2200mil) on Multi-Layer And Pad T1-2(3585mil,2200mil) on Multi-Layer [Top Solder] Mask Sliver [0.661mil] / [Bottom Solder] Mask Sliver [0.661mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3604.375mil|Location2.X=3615.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3604.375mil|Location2.X=3615.625mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.661mil &lt; 10mil) Between Pad T1-2(3585mil,2200mil) on Multi-Layer And Pad T1-3(3635mil,2200mil) on Multi-Layer [Top Solder] Mask Sliver [0.661mil] / [Bottom Solder] Mask Sliver [0.661mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.375mil|Location2.X=3835.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.375mil|Location2.X=3835.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.661mil &lt; 10mil) Between Pad T2-1(3855mil,2240mil) on Multi-Layer And Pad T2-2(3805mil,2240mil) on Multi-Layer [Top Solder] Mask Sliver [0.661mil] / [Bottom Solder] Mask Sliver [0.661mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3774.375mil|Location2.X=3785.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3774.375mil|Location2.X=3785.625mil|Location1.Y=2234.375mil|Location2.Y=2245.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.661mil &lt; 10mil) Between Pad T2-2(3805mil,2240mil) on Multi-Layer And Pad T2-3(3755mil,2240mil) on Multi-Layer [Top Solder] Mask Sliver [0.661mil] / [Bottom Solder] Mask Sliver [0.661mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID0LPXPBXIO5ZFCRG0D5TLX4R5MTMNI31OQHTYMLXGZU5SXVQLSI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.667mil|Location2.X=3556.333mil|Location1.Y=1935.474mil|Location2.Y=1943.141mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.667mil|Location2.X=3556.333mil|Location1.Y=1935.474mil|Location2.Y=1943.141mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Arc (3585mil,1890mil) on Top Overlay And Pad D1-1(3585mil,1940mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.972mil|Location2.X=3556.639mil|Location1.Y=1836.659mil|Location2.Y=1844.326mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.972mil|Location2.X=3556.639mil|Location1.Y=1836.659mil|Location2.Y=1844.326mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Arc (3585mil,1890mil) on Top Overlay And Pad D1-2(3585mil,1840mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3778.667mil|Location2.X=3786.333mil|Location1.Y=1933.506mil|Location2.Y=1941.172mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3778.667mil|Location2.X=3786.333mil|Location1.Y=1933.506mil|Location2.Y=1941.172mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Arc (3815mil,1888.032mil) on Top Overlay And Pad D2-1(3815mil,1938.032mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3778.972mil|Location2.X=3786.639mil|Location1.Y=1834.69mil|Location2.Y=1842.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3778.972mil|Location2.X=3786.639mil|Location1.Y=1834.69mil|Location2.Y=1842.357mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Arc (3815mil,1888.032mil) on Top Overlay And Pad D2-2(3815mil,1838.032mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3586.761mil|Location2.X=3598.011mil|Location1.Y=2526.832mil|Location2.Y=2538.082mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3586.761mil|Location2.X=3598.011mil|Location1.Y=2526.832mil|Location2.Y=2538.082mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (8.285mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3518mil,2471mil)(3590mil,2543mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [8.285mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2507.375mil|Location2.Y=2518.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2507.375mil|Location2.Y=2518.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3529mil,2452mil)(3590mil,2513mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2478.375mil|Location2.Y=2489.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2478.375mil|Location2.Y=2489.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3545mil,2439mil)(3590mil,2484mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2464.847mil|Location2.Y=2476.097mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2464.847mil|Location2.Y=2476.097mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3590mil,2421mil)(3590mil,2577mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.481mil|Location2.X=3599.731mil|Location1.Y=2463.148mil|Location2.Y=2474.398mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3588.481mil|Location2.X=3599.731mil|Location1.Y=2463.148mil|Location2.Y=2474.398mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.17mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3590mil,2456mil)(3590mil,2463mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.17mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2478.375mil|Location2.Y=2489.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2478.375mil|Location2.Y=2489.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3590mil,2484mil)(3590mil,2489mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2507.375mil|Location2.Y=2518.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3589.532mil|Location2.X=3600.782mil|Location1.Y=2507.375mil|Location2.Y=2518.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3590mil,2513mil)(3590mil,2515mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.95mil|Location2.X=3599.2mil|Location1.Y=2528.313mil|Location2.Y=2539.563mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.95mil|Location2.X=3599.2mil|Location1.Y=2528.313mil|Location2.Y=2539.563mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.483mil &lt; 10mil) Between Pad C1-1(3615mil,2500mil) on Multi-Layer And Track (3590mil,2543mil)(3590mil,2550mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.483mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.89mil|Location2.X=3556.14mil|Location1.Y=2518.702mil|Location2.Y=2529.952mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3544.89mil|Location2.X=3556.14mil|Location1.Y=2518.702mil|Location2.Y=2529.952mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.58mil &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3511mil,2493mil)(3589mil,2571mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.58mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.473mil|Location2.X=3549.139mil|Location1.Y=2494.473mil|Location2.Y=2502.139mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3541.473mil|Location2.X=3549.139mil|Location1.Y=2494.473mil|Location2.Y=2502.139mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3518mil,2471mil)(3590mil,2543mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.95mil|Location2.X=3556.617mil|Location1.Y=2471.95mil|Location2.Y=2479.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3548.95mil|Location2.X=3556.617mil|Location1.Y=2471.95mil|Location2.Y=2479.617mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3529mil,2452mil)(3590mil,2513mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3570.274mil|Location2.X=3577.94mil|Location1.Y=2464.274mil|Location2.Y=2471.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3570.274mil|Location2.X=3577.94mil|Location1.Y=2464.274mil|Location2.Y=2471.94mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3545mil,2439mil)(3590mil,2484mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.222mil|Location2.X=3590.472mil|Location1.Y=2484.532mil|Location2.Y=2495.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.222mil|Location2.X=3590.472mil|Location1.Y=2484.532mil|Location2.Y=2495.782mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.306mil &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3590mil,2421mil)(3590mil,2577mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.306mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.208mil|Location2.X=3590.458mil|Location1.Y=2483.531mil|Location2.Y=2494.781mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.208mil|Location2.X=3590.458mil|Location1.Y=2483.531mil|Location2.Y=2494.781mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.338mil &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3590mil,2484mil)(3590mil,2489mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.338mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.176mil|Location2.X=3590.426mil|Location1.Y=2506.627mil|Location2.Y=2517.877mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3579.176mil|Location2.X=3590.426mil|Location1.Y=2506.627mil|Location2.Y=2517.877mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.506mil &lt; 10mil) Between Pad C1-2(3565mil,2500mil) on Multi-Layer And Track (3590mil,2513mil)(3590mil,2515mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.506mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2459.847mil|Location2.Y=2471.097mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2459.847mil|Location2.Y=2471.097mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2418mil)(3835mil,2574mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3825.8mil|Location2.X=3837.05mil|Location1.Y=2455.437mil|Location2.Y=2466.687mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3825.8mil|Location2.X=3837.05mil|Location1.Y=2455.437mil|Location2.Y=2466.687mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.483mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2445mil)(3835mil,2452mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.483mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3826.989mil|Location2.X=3838.239mil|Location1.Y=2456.918mil|Location2.Y=2468.168mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3826.989mil|Location2.X=3838.239mil|Location1.Y=2456.918mil|Location2.Y=2468.168mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (8.285mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2452mil)(3907mil,2524mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [8.285mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2474.375mil|Location2.Y=2485.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2474.375mil|Location2.Y=2485.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2480mil)(3835mil,2482mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2476.375mil|Location2.Y=2487.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2476.375mil|Location2.Y=2487.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2482mil)(3896mil,2543mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2500.375mil|Location2.Y=2511.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2500.375mil|Location2.Y=2511.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2506mil)(3835mil,2511mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2505.375mil|Location2.Y=2516.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3824.218mil|Location2.X=3835.468mil|Location1.Y=2505.375mil|Location2.Y=2516.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.315mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2511mil)(3880mil,2556mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.315mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3825.268mil|Location2.X=3836.518mil|Location1.Y=2520.602mil|Location2.Y=2531.852mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3825.268mil|Location2.X=3836.518mil|Location1.Y=2520.602mil|Location2.Y=2531.852mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.17mil &lt; 10mil) Between Pad C2-1(3810mil,2495mil) on Multi-Layer And Track (3835mil,2532mil)(3835mil,2539mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.17mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.528mil|Location2.X=3845.778mil|Location1.Y=2479.532mil|Location2.Y=2490.782mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.528mil|Location2.X=3845.778mil|Location1.Y=2479.532mil|Location2.Y=2490.782mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.306mil &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2418mil)(3835mil,2574mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.306mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.328mil|Location2.X=3855.995mil|Location1.Y=2465.328mil|Location2.Y=2472.995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3848.328mil|Location2.X=3855.995mil|Location1.Y=2465.328mil|Location2.Y=2472.995mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2452mil)(3907mil,2524mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.574mil|Location2.X=3845.824mil|Location1.Y=2477.123mil|Location2.Y=2488.373mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.574mil|Location2.X=3845.824mil|Location1.Y=2477.123mil|Location2.Y=2488.373mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.506mil &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2480mil)(3835mil,2482mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.506mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3836.473mil|Location2.X=3844.139mil|Location1.Y=2483.473mil|Location2.Y=2491.139mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3836.473mil|Location2.X=3844.139mil|Location1.Y=2483.473mil|Location2.Y=2491.139mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2482mil)(3896mil,2543mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.542mil|Location2.X=3845.792mil|Location1.Y=2500.219mil|Location2.Y=2511.469mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.542mil|Location2.X=3845.792mil|Location1.Y=2500.219mil|Location2.Y=2511.469mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.338mil &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2506mil)(3835mil,2511mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.338mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.116mil|Location2.X=3841.783mil|Location1.Y=2510.116mil|Location2.Y=2517.783mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3834.116mil|Location2.X=3841.783mil|Location1.Y=2510.116mil|Location2.Y=2517.783mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3835mil,2511mil)(3880mil,2556mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3868.86mil|Location2.X=3880.11mil|Location1.Y=2465.048mil|Location2.Y=2476.298mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3868.86mil|Location2.X=3880.11mil|Location1.Y=2465.048mil|Location2.Y=2476.298mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.58mil &lt; 10mil) Between Pad C2-2(3860mil,2495mil) on Multi-Layer And Track (3836mil,2424mil)(3914mil,2502mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.58mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3562.417mil|Location2.X=3570.083mil|Location1.Y=1906.167mil|Location2.Y=1913.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3562.417mil|Location2.X=3570.083mil|Location1.Y=1906.167mil|Location2.Y=1913.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D1-1(3585mil,1940mil) on Multi-Layer And Track (3535mil,1910mil)(3635mil,1910mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3566.056mil|Location2.X=3573.723mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3566.056mil|Location2.X=3573.723mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D1-2(3585mil,1840mil) on Multi-Layer And Track (3535mil,1870mil)(3585mil,1870mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3577.666mil|Location2.X=3585.332mil|Location1.Y=1868.967mil|Location2.Y=1876.634mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3577.666mil|Location2.X=3585.332mil|Location1.Y=1868.967mil|Location2.Y=1876.634mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D1-2(3585mil,1840mil) on Multi-Layer And Track (3535mil,1910mil)(3585mil,1870mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3581.167mil|Location2.X=3588.833mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3581.167mil|Location2.X=3588.833mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D1-2(3585mil,1840mil) on Multi-Layer And Track (3585mil,1870mil)(3635mil,1870mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3581.167mil|Location2.X=3588.833mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3581.167mil|Location2.X=3588.833mil|Location1.Y=1866.167mil|Location2.Y=1873.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D1-2(3585mil,1840mil) on Multi-Layer And Track (3585mil,1870mil)(3635mil,1910mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3792.417mil|Location2.X=3800.083mil|Location1.Y=1904.198mil|Location2.Y=1911.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3792.417mil|Location2.X=3800.083mil|Location1.Y=1904.198mil|Location2.Y=1911.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D2-1(3815mil,1938.032mil) on Multi-Layer And Track (3765mil,1908.032mil)(3865mil,1908.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3796.056mil|Location2.X=3803.723mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3796.056mil|Location2.X=3803.723mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D2-2(3815mil,1838.032mil) on Multi-Layer And Track (3765mil,1868.032mil)(3815mil,1868.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3807.666mil|Location2.X=3815.332mil|Location1.Y=1866.999mil|Location2.Y=1874.665mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3807.666mil|Location2.X=3815.332mil|Location1.Y=1866.999mil|Location2.Y=1874.665mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D2-2(3815mil,1838.032mil) on Multi-Layer And Track (3765mil,1908.032mil)(3815mil,1868.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3811.167mil|Location2.X=3818.833mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3811.167mil|Location2.X=3818.833mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D2-2(3815mil,1838.032mil) on Multi-Layer And Track (3815mil,1868.032mil)(3865mil,1868.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3811.167mil|Location2.X=3818.833mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3811.167mil|Location2.X=3818.833mil|Location1.Y=1864.198mil|Location2.Y=1871.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad D2-2(3815mil,1838.032mil) on Multi-Layer And Track (3815mil,1868.032mil)(3865mil,1908.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3556.167mil|Location2.X=3563.833mil|Location1.Y=2769.198mil|Location2.Y=2776.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3556.167mil|Location2.X=3563.833mil|Location1.Y=2769.198mil|Location2.Y=2776.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RB1-1(3560mil,2751.063mil) on Multi-Layer And Track (3560mil,2773.032mil)(3560mil,2803.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3556.167mil|Location2.X=3563.833mil|Location1.Y=3221.841mil|Location2.Y=3229.508mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3556.167mil|Location2.X=3563.833mil|Location1.Y=3221.841mil|Location2.Y=3229.508mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RB1-2(3560mil,3255mil) on Multi-Layer And Track (3560mil,3203.032mil)(3560mil,3233.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=2774.198mil|Location2.Y=2781.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=2774.198mil|Location2.Y=2781.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RB2-1(3805mil,2756.063mil) on Multi-Layer And Track (3805mil,2778.032mil)(3805mil,2808.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3799.375mil|Location2.X=3810.625mil|Location1.Y=3286.65mil|Location2.Y=3297.9mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3799.375mil|Location2.X=3810.625mil|Location1.Y=3286.65mil|Location2.Y=3297.9mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.469mil &lt; 10mil) Between Pad RB2-2(3805mil,3260mil) on Multi-Layer And Text "RB2" (3740.026mil,3300.01mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.469mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=3226.841mil|Location2.Y=3234.508mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3801.167mil|Location2.X=3808.833mil|Location1.Y=3226.841mil|Location2.Y=3234.508mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RB2-2(3805mil,3260mil) on Multi-Layer And Track (3805mil,3208.032mil)(3805mil,3238.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3336.167mil|Location2.X=3343.833mil|Location1.Y=2679.198mil|Location2.Y=2686.865mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3336.167mil|Location2.X=3343.833mil|Location1.Y=2679.198mil|Location2.Y=2686.865mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RC1-1(3340mil,2661.063mil) on Multi-Layer And Track (3340mil,2683.032mil)(3340mil,2713.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3336.167mil|Location2.X=3343.833mil|Location1.Y=3131.841mil|Location2.Y=3139.508mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3336.167mil|Location2.X=3343.833mil|Location1.Y=3131.841mil|Location2.Y=3139.508mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RC1-2(3340mil,3165mil) on Multi-Layer And Track (3340mil,3113.032mil)(3340mil,3143.032mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4036.167mil|Location2.X=4043.833mil|Location1.Y=2661.167mil|Location2.Y=2668.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4036.167mil|Location2.X=4043.833mil|Location1.Y=2661.167mil|Location2.Y=2668.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RC2-1(4040mil,2643.032mil) on Multi-Layer And Track (4040mil,2665mil)(4040mil,2695mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4036.167mil|Location2.X=4043.833mil|Location1.Y=3113.81mil|Location2.Y=3121.476mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4036.167mil|Location2.X=4043.833mil|Location1.Y=3113.81mil|Location2.Y=3121.476mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RC2-2(4040mil,3146.968mil) on Multi-Layer And Track (4040mil,3095mil)(4040mil,3125mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3371.275mil|Location2.X=3378.941mil|Location1.Y=1656.167mil|Location2.Y=1663.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3371.275mil|Location2.X=3378.941mil|Location1.Y=1656.167mil|Location2.Y=1663.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RE1-1(3375.108mil,1638.032mil) on Multi-Layer And Track (3375.108mil,1660mil)(3375.108mil,1690mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3369.484mil|Location2.X=3380.734mil|Location1.Y=2167.635mil|Location2.Y=2178.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3369.484mil|Location2.X=3380.734mil|Location1.Y=2167.635mil|Location2.Y=2178.885mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.5mil &lt; 10mil) Between Pad RE1-2(3375.108mil,2141.968mil) on Multi-Layer And Text "RE1" (3315.131mil,2180.01mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.5mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3371.275mil|Location2.X=3378.941mil|Location1.Y=2108.81mil|Location2.Y=2116.476mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3371.275mil|Location2.X=3378.941mil|Location1.Y=2108.81mil|Location2.Y=2116.476mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RE1-2(3375.108mil,2141.968mil) on Multi-Layer And Track (3375.108mil,2090mil)(3375.108mil,2120mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4001.065mil|Location2.X=4008.732mil|Location1.Y=2176.176mil|Location2.Y=2183.843mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4001.065mil|Location2.X=4008.732mil|Location1.Y=2176.176mil|Location2.Y=2183.843mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RE2-1(4014.892mil,2146.968mil) on Multi-Layer And Text "RE2" (3944.918mil,2180.01mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4011.059mil|Location2.X=4018.725mil|Location1.Y=2113.81mil|Location2.Y=2121.476mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4011.059mil|Location2.X=4018.725mil|Location1.Y=2113.81mil|Location2.Y=2121.476mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RE2-1(4014.892mil,2146.968mil) on Multi-Layer And Track (4014.892mil,2095mil)(4014.892mil,2125mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4011.059mil|Location2.X=4018.725mil|Location1.Y=1661.167mil|Location2.Y=1668.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4011.059mil|Location2.X=4018.725mil|Location1.Y=1661.167mil|Location2.Y=1668.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad RE2-2(4014.892mil,1643.032mil) on Multi-Layer And Track (4014.892mil,1665mil)(4014.892mil,1695mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDMZVJU1BAFZUDKH0VF5XYGOHO1IMBQCBG0CRIBBPUYA2HDDXTDBXM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3448.927mil|Location2.X=3460.177mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3448.927mil|Location2.X=3460.177mil|Location1.Y=2194.375mil|Location2.Y=2205.625mil|Absolute=True">Silk To Silk Clearance Constraint: (8.927mil &lt; 10mil) Between Arc (3468.858mil,2200mil) on Top Overlay And Text "RE1" (3315.131mil,2180.01mil) on Top Overlay Silk Text to Silk Clearance [8.927mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.044mil|Location2.X=3595.294mil|Location1.Y=2292.557mil|Location2.Y=2303.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3584.044mil|Location2.X=3595.294mil|Location1.Y=2292.557mil|Location2.Y=2303.807mil|Absolute=True">Silk To Silk Clearance Constraint: (3.672mil &lt; 10mil) Between Arc (3585mil,2200mil) on Top Overlay And Text "T1" (3530.013mil,2305.01mil) on Top Overlay Silk Text to Silk Clearance [3.672mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3929.826mil|Location2.X=3941.076mil|Location1.Y=2234.369mil|Location2.Y=2245.619mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3929.826mil|Location2.X=3941.076mil|Location1.Y=2234.369mil|Location2.Y=2245.619mil|Absolute=True">Silk To Silk Clearance Constraint: (8.934mil &lt; 10mil) Between Arc (3921.142mil,2240mil) on Top Overlay And Text "RE2" (3944.918mil,2180.01mil) on Top Overlay Silk Text to Silk Clearance [8.934mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.385mil|Location2.X=3780.635mil|Location1.Y=2293.612mil|Location2.Y=2304.862mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\PCB ALTIUM\MACH_DA_HAI_TU_DAO_DONG_SD_BJT\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3769.385mil|Location2.X=3780.635mil|Location1.Y=2293.612mil|Location2.Y=2304.862mil|Absolute=True">Silk To Silk Clearance Constraint: (5.482mil &lt; 10mil) Between Text "T2" (3755.016mil,2306.978mil) on Top Overlay And Track (3728.872mil,2292.559mil)(3881.128mil,2292.559mil) on Top Overlay Silk Text to Silk Clearance [5.482mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
